@@ -1,0 +1,17 @@
+[Unit]
+Description=LightRAG XYJ Ollama Service
+After=network.target
+
+[Service]
+Type=simple
+User=netman
+# Memory settings
+MemoryHigh=8G
+MemoryMax=12G
+WorkingDirectory=/home/wenlong/Projects/LightRAG
+ExecStart=/home/wenlong/Projects/LightRAG/lightrag-api
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
